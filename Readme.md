@@ -49,7 +49,7 @@ Before creating anything new, confirm what's already there so you don't duplicat
 az group list --output table
 ```
 
-`[Step 1 - az group list output](screenshots/01-group-list.png)`
+![Step 1 - az group list output](screenshots/01-group-list.png)
 
 ### Step 2 — Create the resource group
 
@@ -61,7 +61,7 @@ az group create \
 
 This is the container every VM, NIC, and NSG in this lab will live inside.
 
-`![Step 2 - Resource group created](screenshots/02-group-create.png)`
+![Step 2 - Resource group created](screenshots/02-group-create.png)
 
 ---
 
@@ -82,7 +82,7 @@ az vm create \
   --generate-ssh-keys
 ```
 
-`![Step 1 - Linux VM deployed](screenshots/03-vm-linux-create.png)`
+![Step 1 - Linux VM deployed](screenshots/03-vm-linux-create.png)
 
 ### Step 2 — Deploy the Windows Server VM
 
@@ -107,7 +107,7 @@ az vm open-port \
   --port 3389
 ```
 
-`![Step 2 - Windows Server VM deployed](screenshots/04-vm-winserver-create.png)`
+![Step 2 - Windows Server VM deployed](screenshots/04-vm-winserver-create.png)
 
 ### Step 3 — Deploy the Windows 11 client VM
 
@@ -125,7 +125,7 @@ az vm create \
 
 `--license-type Windows_Client` matters here because it is what lets you apply existing Windows 11 licensing (Hybrid Benefit-style) instead of paying for a second license inside the VM cost.
 
-`![Step 3 - Windows 11 client VM deployed](screenshots/05-vm-win11-create.png)`
+![Step 3 - Windows 11 client VM deployed](screenshots/05-vm-win11-create.png)
 
 ---
 
@@ -150,7 +150,7 @@ az vmss create \
 
 `--zones 1 2 3` is the whole trick here which tells Azure to place the instance(s) across three physically separate datacenters within East US rather than one.
 
-`![Step 1 - HA VM created across zones](screenshots/06-vm-ha-create.png)`
+![Step 1 - HA VM created across zones](screenshots/06-vm-ha-create.png)
 
 ### Step 2 — Confirm the deployment
 
@@ -163,7 +163,7 @@ az vmss show \
 
 `-d` pulls the "instance view" detail, and filtering on `networkProfile` is a quick sanity check that the NIC and zone placement came back the way they were requested.
 
-`![Step 2 - Deployment verification](screenshots/07-vm-ha-verify.png)`
+![Step 2 - Deployment verification](screenshots/07-vm-ha-verify.png)
 
 ---
 
@@ -183,7 +183,7 @@ az vm run-command invoke \
   --scripts "sudo apt-get update && sudo apt-get install nginx -y && sudo systemctl status nginx"
 ```
 
-`![Step 1 - Nginx installed via run-command](screenshots/08-nginx-install.png)`
+![Step 1 - Nginx installed via run-command](screenshots/08-nginx-install.png)
 
 ### Step 2 — Install IIS on the Windows Server VM (remote, no RDP needed)
 
@@ -197,7 +197,7 @@ az vm run-command invoke \
   --scripts "Install-WindowsFeature -Name Web-Server -IncludeManagementTools"
 ```
 
-`![Step 2 - IIS installed via run-command](screenshots/09-iis-install.png)`
+![Step 2 - IIS installed via run-command](screenshots/09-iis-install.png)
 
 ### Step 3 — Open port 80 on the Linux NSG
 
@@ -214,7 +214,7 @@ az network nsg rule create \
   --protocol Tcp
 ```
 
-`![Step 3 - NSG rule for port 80](screenshots/10-nsg-allow-http.png)`
+![Step 3 - NSG rule for port 80](screenshots/10-nsg-allow-http.png)
 
 ### Step 4 — Verify public access to the Linux web server
 
@@ -225,8 +225,8 @@ curl http://$(az vm show -d -g pdbs-prod-lab01 -n vm-linux-web-01 --query public
 az vm show -d -g pdbs-prod-lab01 -n vm-linux-web-01 --query publicIps -o tsv
 ```
 
-`![Step 4 - curl confirms Nginx is live](screenshots/11-curl-verify.png)`
-`![Step 4 - curl confirms Nginx is live](screenshots/12-publicIp-verify-nginx-live.png)`
+![Step 4 - curl confirms Nginx is live](screenshots/11-curl-verify.png)
+![Step 4 - curl confirms Nginx is live](screenshots/12-publicIp-verify-nginx-live.png)
 ---
 
 ## Verification
@@ -255,7 +255,7 @@ Error: ```SkuNotAvailable... Standard_B2s ...``` currently not available in loca
 Cause: Quota and capacity are two different things. You can have quota approved but Azure can still be out of physical stock for that size in that region right now.
 Fix: Try a different size, a different zone, or a different region. Check live availability with az vm list-skus --location <region> --size <size> --output table and look at the Restrictions column.
 
-`![Error 6](screenshots/15-unavailable-zone.png)`
+![Error 6](screenshots/15-unavailable-zone.png)
 
 5. Windows computer name too long
 
@@ -263,7 +263,7 @@ Error: Windows computer name cannot be more than 15 characters long
 Cause: --name doubles as the Windows hostname by default, and Windows hostnames cap at 15 characters. Azure resource names can be longer.
 Fix: Use --computer-name to set a short hostname separately, and keep --name as long/descriptive as you want for the Azure resource.
 
-`![Error 6](screenshots/13-error-computer-name.png)`
+![Error 6](screenshots/13-error-computer-name.png)
 
 6. Single VM vs scale set
 
@@ -271,7 +271,7 @@ Error: ```unrecognized arguments: 2 3``` when passing multiple zones to ```az vm
 Cause: A single VM can only live in one zone. Spreading across multiple zones for real HA needs multiple VM instances, which means a Virtual Machine Scale Set (az vmss create), not a single VM.
 Lesson: Decide upfront whether you want one VM or a scale set — the commands and flags are different, and mixing them up wastes a lot of retries.
 
-`![Error 6](screenshots/14-unrecognized-argument-error.png)`
+![Error 6](screenshots/14-unrecognized-argument-error.png)
 
 
 ## Cleanup
@@ -283,5 +283,3 @@ az group delete --name pdbs-prod-lab01 --yes --no-wait
 ```
 
 ---
-
-*Lab based on the "Azure Infrastructure Fundamentals" track. Commands and screenshots reflect an actual run-through, not copy-pasted documentation.*
