@@ -1,14 +1,10 @@
 # PDBS Production Lab Infrastructure (Azure Fundamentals Lab)
 
-<----------------headline>
-
 # Overview
 
 This repo documents a hands-on Azure infrastructure build for a fictional retail company, **PDBS**. The goal was to stand up a small but realistic production footprint entirely from the CLI which includes a resource group, a mix of Linux and Windows compute, a highly available client VM, and two working web servers (Nginx on Linux, IIS on Windows) reachable from the internet.
 
 Everything below is documented the way I actually ran it, using `az cli` end to end instead of clicking through the Portal, with the reasoning behind each step and the network/security decision it maps to.
-
-<-----------------------headline>
 
 ## Environment
 
@@ -53,7 +49,7 @@ Before creating anything new, confirm what's already there so you don't duplicat
 az group list --output table
 ```
 
-`![Step 1 - az group list output](screenshots/01-group-list.png)`
+`[Step 1 - az group list output](screenshots/01-group-list.png)`
 
 ### Step 2 — Create the resource group
 
